@@ -59,8 +59,17 @@ const known = new Set([...current, ...archive].map(e => e.id));
 const discovered = [];
 
 for (const source of sourcesDoc.sources || []) {
-  if (!source.enabled || !["rss", "atom"].includes(source.type)) continue;
+  if (!source.enabled) continue;
   try {
+    if (source.type === "json" && source.path) {
+      const snapshot = await readJson(new URL(source.path, import.meta.url), []);
+      for (const event of snapshot) {
+        if (!known.has(event.id)) { discovered.push(event); known.add(event.id); }
+      }
+      console.log("Loaded demo snapshot:", source.name);
+      continue;
+    }
+    if (!["rss", "atom"].includes(source.type)) continue;
     const response = await fetch(source.url, { headers: { "user-agent": "BIS-EventAgent/0.1 (+https://github.com/Skwonj/BIS)" }, signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const xml = await response.text();
