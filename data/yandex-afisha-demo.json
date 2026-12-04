@@ -56,7 +56,7 @@
     "title": "Вселенная Ханса Циммера",
     "category": "Музыка",
     "date": "ВС, 13 ДЕК",
-    "time": "Уточнить",
+    "time": "Время уточняется",
     "place": "ЦСКА Арена",
     "city": "Москва",
     "attendees": 0,
@@ -70,7 +70,6 @@
       "Оркестр",
       "Демо"
     ],
-    "startsAt": "2026-12-13T12:00:00+03:00",
     "status": "published",
     "sourceName": "Яндекс Афиша",
     "sourceUrl": "https://afisha.yandex.ru/moscow/concert/dec",
