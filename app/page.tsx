@@ -5,7 +5,7 @@ import eventData from "@/data/events.json";
 import {
   ArrowRight, Bell, CalendarDays, Check, ChevronDown, Compass, Heart, Bookmark,
   MapPin, Menu, Plus, Search, ShieldCheck, SlidersHorizontal, Sparkles,
-  Ticket, Users, X, MessageCircle, UsersRound, Map as MapIcon, Newspaper, UserRound
+  Ticket, Users, X, MessageCircle, UsersRound, Map as MapIcon, Newspaper, UserRound, Settings
 } from "lucide-react";
 
 type Category = "Все" | "Музыка" | "Спорт" | "Фестивали" | "Город";
@@ -50,6 +50,7 @@ export default function Home() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [likedNews, setLikedNews] = useState<string[]>([]);
+  const [activeTab, setActiveTab] = useState("feed");
   const [notice, setNotice] = useState("");
   const [spaceEvent, setSpaceEvent] = useState<EventItem | null>(null);
   const [requests, setRequests] = useState<string[]>([]);
@@ -102,13 +103,13 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#" aria-label="BIS главная"><span className="brand-mark">B</span><span>BIS<span className="brand-dot">.</span></span></a>
         <nav className={mobileMenu ? "nav nav-open" : "nav"}>
-          <a className="nav-link active" href="#events"><Compass size={17}/> События</a>
-          <a className="nav-link" href="#groups"><Users size={17}/> Компании</a>
-          <a className="nav-link" href="#map"><MapIcon size={17}/> Карта</a>
-          <a className="nav-link" href="#match"><Heart size={17}/> Подбор</a>
-          <a className="nav-link" href="#messages"><MessageCircle size={17}/> Сообщения</a>
-          <a className="nav-link" href="#how"><Users size={17}/> Как это работает</a>
-          <a className="nav-link" href="#safety"><ShieldCheck size={17}/> Безопасность</a>
+          <button className={activeTab==="events"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("events")}><Compass size={17}/> События</button>
+          <button className={activeTab==="groups"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("groups")}><Users size={17}/> Компании</button>
+          <button className={activeTab==="map"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("map")}><MapIcon size={17}/> Карта</button>
+          <button className={activeTab==="match"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("match")}><Heart size={17}/> Подбор</button>
+          <button className={activeTab==="messages"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("messages")}><MessageCircle size={17}/> Сообщения</button>
+          <button className={activeTab==="profile"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("profile")}><UserRound size={17}/> Профиль</button>
+          <button className="nav-link" onClick={()=>setActiveTab("profile")}><ShieldCheck size={17}/> Безопасность</button>
         </nav>
         <div className="top-actions">
           <button className="icon-btn notification-btn" aria-label="Уведомления" onClick={() => setNotice("Уведомления появятся после подключения аккаунта")}><Bell size={19}/></button>
@@ -117,7 +118,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero">
+      <section className="hero" hidden={activeTab!=="feed"}>
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse"/> BIS 0.3 · ПРОСТРАНСТВО СОБЫТИЙ</div>
           <h1>События лучше,<br/><span>когда вы вместе.</span></h1>
@@ -137,17 +138,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="feed-section" id="feed">
+      <section className="feed-section" id="feed" hidden={activeTab!=="feed"}>
         <div className="section-heading"><div><div className="eyebrow">BIS COMMUNITY</div><h2>Лента<span>.</span></h2><p>Новости проекта, подборки событий и жизнь сообщества.</p></div><span className="messages-demo-label">ДЕМО-ЛЕНТА</span></div>
         <div className="news-feed">{newsPosts.map(post=><article className="news-card" key={post.id}><div className={"news-art " + post.tone}>{post.emoji}</div><div className="news-copy"><div className="news-meta"><span>{post.label}</span><time>{post.date}</time></div><h3>{post.title}</h3><p>{post.body}</p><div className="news-actions"><button className={likedNews.includes(post.id)?"news-like liked":"news-like"} onClick={()=>setLikedNews(v=>v.includes(post.id)?v.filter(x=>x!==post.id):[...v,post.id])}><Heart size={15} fill={likedNews.includes(post.id)?"currentColor":"none"}/>{likedNews.includes(post.id)?"Нравится":"Нравится"}</button><a href={post.id==="weekend"?"#events":post.id==="community"?"#groups":"#map"}>{post.id==="weekend"?"К событиям":post.id==="community"?"К компаниям":"Открыть карту"} <ArrowRight size={14}/></a></div></div></article>)}</div>
         <p className="demo-caption"><ShieldCheck size={14}/> Публикации в этой версии подготовлены для демонстрации. Настоящие новости и публикации пользователей подключим позже.</p>
       </section>
 
-      <section className="stats-strip">
+      <section className="stats-strip" hidden={activeTab!=="feed"}>
         <div><strong>01</strong><span>Выбирай событие</span></div><div><strong>02</strong><span>Находи компанию</span></div><div><strong>03</strong><span>Будь там вместе</span></div>
       </section>
 
-      <section className="events-section" id="events">
+      <section className="events-section" id="events" hidden={activeTab!=="events"}>
         <div className="section-heading">
           <div><div className="eyebrow">ТВОЙ СЛЕДУЮЩИЙ ВЫХОД</div><h2>События рядом<span>.</span></h2><p>Выбирай, куда пойти, и смотри, кто тоже собирается.</p></div>
           <button className="outline-btn create-btn" onClick={() => setShowCreate(true)}><Plus size={17}/> Предложить событие</button>
@@ -177,7 +178,7 @@ export default function Home() {
       </section>
 
 
-      <section className="map-section" id="map">
+      <section className="map-section" id="map" hidden={activeTab!=="map"}>
         <div className="section-heading">
           <div><div className="eyebrow">ГОРОД В ДВИЖЕНИИ</div><h2>BIS Map<span>.</span></h2><p>Посмотри, какие события проходят в выбранном городе.</p></div>
           <label className="city-select"><MapIcon size={16}/><select value={mapCity} onChange={e=>{setMapCity(e.target.value);setMapEventId(null);}}>{Object.keys(mapCenters).map(city=><option key={city}>{city}</option>)}</select></label>
@@ -198,7 +199,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="match-section" id="match">
+      <section className="match-section" id="match" hidden={activeTab!=="match"}>
         <div className="section-heading">
           <div><div className="eyebrow">ОБЩИЕ ИНТЕРЕСЫ — ХОРОШЕЕ НАЧАЛО</div><h2>BIS Match<span>.</span></h2><p>Выбери интересы — покажем демо-профили с пересечениями.</p></div>
         </div>
@@ -216,7 +217,7 @@ export default function Home() {
         <p className="match-privacy"><ShieldCheck size={15}/> Подбор работает только по выбранным интересам. Это демонстрационные профили; контакты и точная геолокация не показываются.</p>
       </section>
 
-      <section className="groups-section" id="groups">
+      <section className="groups-section" id="groups" hidden={activeTab!=="groups"}>
         <div className="section-heading">
           <div><div className="eyebrow">НЕ ОБЯЗАТЕЛЬНО ИДТИ ОДНОМУ</div><h2>Готовые компании<span>.</span></h2><p>Присоединяйся к общему плану или создай свой.</p></div>
           <button className="outline-btn create-btn" onClick={() => setShowGroupCreate(true)}><Plus size={17}/> Создать компанию</button>
@@ -233,7 +234,7 @@ export default function Home() {
         <p className="demo-caption"><ShieldCheck size={14}/> Это демонстрационные компании. Заявки пока сохраняются только в текущем сеансе.</p>
       </section>
 
-      <section className="messages-section" id="messages">
+      <section className="messages-section" id="messages" hidden={activeTab!=="messages"}>
         <div className="section-heading">
           <div><div className="eyebrow">ОБЩАЙСЯ ДО ВСТРЕЧИ И ПОСЛЕ</div><h2>BIS Messages<span>.</span></h2><p>Обсуждай планы в личных и групповых чатах.</p></div>
           <span className="messages-demo-label">ИНТЕРАКТИВНОЕ ДЕМО</span>
@@ -262,19 +263,30 @@ export default function Home() {
         <p className="match-privacy"><ShieldCheck size={15}/> В реальной версии добавим согласие на переписку, блокировку, жалобы, модерацию и защищённое хранение. Не отправляй в демо личные данные.</p>
       </section>
 
-      <section className="how-section" id="how">
+      <section className="how-section" id="how" hidden={activeTab!=="profile"}>
         <div className="how-intro"><div className="eyebrow">ПРОСТО НАЧАТЬ</div><h2>Три шага.<br/><span>Один общий вечер.</span></h2><p>BIS помогает перейти от «хочу сходить» к «пойдём вместе».</p></div>
         <div className="steps"><div className="step"><span>01</span><div><Ticket/><h3>Выбери событие</h3><p>Концерт, матч, фестиваль или что-то новое в городе.</p></div></div><div className="step"><span>02</span><div><Users/><h3>Найди компанию</h3><p>Посмотри, кто собирается, и присоединись к открытому плану.</p></div></div><div className="step"><span>03</span><div><Sparkles/><h3>Будь там</h3><p>Встречайтесь в публичном месте и наслаждайтесь событием.</p></div></div></div>
       </section>
 
-      <section className="safety-banner" id="safety"><div className="safety-icon"><ShieldCheck size={25}/></div><div><span className="eyebrow">СНАЧАЛА — БЕЗОПАСНОСТЬ</span><h2>Знакомься с уважением.<br/>Встречайся в безопасных местах.</h2><p>Публичные площадки, уважение к границам и возможность сообщить о проблеме — основа сообщества BIS.</p></div><a href="#safety">Принципы сообщества <ArrowRight size={16}/></a></section>
+      <section className="safety-banner" id="safety" hidden={activeTab!=="profile"}><div className="safety-icon"><ShieldCheck size={25}/></div><div><span className="eyebrow">СНАЧАЛА — БЕЗОПАСНОСТЬ</span><h2>Знакомься с уважением.<br/>Встречайся в безопасных местах.</h2><p>Публичные площадки, уважение к границам и возможность сообщить о проблеме — основа сообщества BIS.</p></div><a href="#safety">Принципы сообщества <ArrowRight size={16}/></a></section>
+
+      <section className="profile-section" hidden={activeTab!=="profile"}>
+        <div className="section-heading"><div><div className="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</div><h2>Профиль<span>.</span></h2><p>Управление аккаунтом, подпиской и безопасностью.</p></div><span className="messages-demo-label">ДЕМО-АККАУНТ</span></div>
+        <div className="profile-grid">
+          <article className="profile-card"><div className="profile-card-head"><span className="profile-symbol"><UserRound size={23}/></span><div><h3>Мой профиль</h3><p>Аккаунт пока не подключён</p></div></div><p>После запуска авторизации здесь появятся фото, имя, интересы и настройки видимости.</p><button className="outline-btn" onClick={()=>setNotice("Регистрация и вход появятся после подключения защищённой авторизации")}>Создать аккаунт <ArrowRight size={15}/></button></article>
+          <article className="profile-card premium-card"><div className="profile-card-head"><span className="profile-symbol"><Sparkles size={23}/></span><div><h3>BIS+ <span className="premium-tag">PREMIUM</span></h3><p>Больше возможностей для поиска событий</p></div></div><div className="premium-price">299 ₽ <small>/ месяц · ориентировочная цена</small></div><ul><li>Расширенные фильтры событий</li><li>Персональные рекомендации</li><li>Статистика интересов и активности</li></ul><button className="primary-btn" onClick={()=>setNotice("Оплата пока отключена. Подключим платёжного провайдера и безопасный checkout после юридической проверки.")}>Подключить BIS+ <ArrowRight size={15}/></button><small className="profile-disclaimer">Демонстрационный тариф. Деньги сейчас не списываются; данные карты не вводить.</small></article>
+          <article className="profile-card"><div className="profile-card-head"><span className="profile-symbol"><ShieldCheck size={23}/></span><div><h3>Верификация</h3><p><span className="status-pending">Не подключена</span></p></div></div><p>В реальной версии проверку личности будет проводить отдельный проверенный сервис. BIS не будет получать или хранить сканы паспортов.</p><div className="verification-steps"><span><Check size={14}/> Проверка через внешнего провайдера</span><span><Check size={14}/> Согласие и понятные правила обработки</span><span><Check size={14}/> Минимум данных в BIS</span></div><button className="outline-btn" onClick={()=>setNotice("Верификация появится после выбора сертифицированного провайдера и проверки требований закона. Не загружай паспорт в демо.")}>О статусе проверки <ArrowRight size={15}/></button></article>
+          <article className="profile-card"><div className="profile-card-head"><span className="profile-symbol"><Settings size={23}/></span><div><h3>Настройки</h3><p>Приватность и уведомления</p></div></div><div className="settings-row"><div><strong>Уведомления</strong><small>События, компании и сообщения</small></div><span>›</span></div><div className="settings-row"><div><strong>Приватность</strong><small>Видимость профиля и контроль контактов</small></div><span>›</span></div><button className="outline-btn" onClick={()=>setShowSettings(true)}>Открыть настройки <ArrowRight size={15}/></button></article>
+        </div>
+      </section>
 
       <nav className="bottom-nav" aria-label="Основная навигация">
-        <a href="#feed"><Newspaper size={20}/><span>Лента</span></a>
-        <a href="#events"><Compass size={20}/><span>События</span></a>
-        <a href="#map"><MapIcon size={20}/><span>Карта</span></a>
-        <a href="#messages"><MessageCircle size={20}/><span>Чаты</span></a>
-        <button onClick={()=>setShowSettings(true)}><UserRound size={20}/><span>Профиль</span></button>
+        <button className={activeTab==="feed"?"active":""} onClick={()=>setActiveTab("feed")}><Newspaper size={20}/><span>Лента</span></button>
+        <button className={activeTab==="events"?"active":""} onClick={()=>setActiveTab("events")}><Compass size={20}/><span>События</span></button>
+        <button className={activeTab==="map"?"active":""} onClick={()=>setActiveTab("map")}><MapIcon size={20}/><span>Карта</span></button>
+        <button className={activeTab==="groups"?"active":""} onClick={()=>setActiveTab("groups")}><UsersRound size={20}/><span>Компании</span></button>
+        <button className={activeTab==="messages"?"active":""} onClick={()=>setActiveTab("messages")}><MessageCircle size={20}/><span>Чаты</span></button>
+        <button className={activeTab==="profile"?"active":""} onClick={()=>setActiveTab("profile")}><UserRound size={20}/><span>Профиль</span></button>
       </nav>
 
       <footer className="footer"><a className="brand" href="#"><span className="brand-mark">B</span><span>BIS<span className="brand-dot">.</span></span></a><span>Be there. Meet your people.</span><span>© 2026 BIS · Сделано для встреч в реальном мире</span></footer>
