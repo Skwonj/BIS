@@ -1,0 +1,13 @@
+{
+  "name": "BIS — Be there. Meet your people.",
+  "short_name": "BIS",
+  "description": "Находи компанию на концерты, фестивали и городские события.",
+  "start_url": "/BIS/",
+  "scope": "/BIS/",
+  "display": "standalone",
+  "background_color": "#090713",
+  "theme_color": "#090713",
+  "icons": [
+    { "src": "/BIS/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
