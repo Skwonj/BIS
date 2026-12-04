@@ -39,3 +39,5 @@
 .primary-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 @media(max-width:900px){.groups-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.groups-section{padding:10px 0 60px}.groups-grid{grid-template-columns:1fr;gap:12px}.group-card{min-height:0;padding:16px}.group-description{min-height:0}.group-meta{margin-top:8px}}
+
+.source-link{display:inline-flex;align-items:center;color:#b9a8ff;font-size:10px;text-decoration:none;margin:-5px 0 12px}.source-link:hover{text-decoration:underline}.afisha-attribution{font-size:10px;color:#8f8b9b;margin-top:18px;line-height:1.6}
