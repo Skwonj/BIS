@@ -103,6 +103,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#" aria-label="BIS главная"><span className="brand-mark">B</span><span>BIS<span className="brand-dot">.</span></span></a>
         <nav className={mobileMenu ? "nav nav-open" : "nav"}>
+          <button className={activeTab==="feed"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("feed")}><Newspaper size={17}/> Лента</button>
           <button className={activeTab==="events"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("events")}><Compass size={17}/> События</button>
           <button className={activeTab==="groups"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("groups")}><Users size={17}/> Компании</button>
           <button className={activeTab==="map"?"nav-link active":"nav-link"} onClick={()=>setActiveTab("map")}><MapIcon size={17}/> Карта</button>
@@ -285,6 +286,7 @@ export default function Home() {
         <button className={activeTab==="events"?"active":""} onClick={()=>setActiveTab("events")}><Compass size={20}/><span>События</span></button>
         <button className={activeTab==="map"?"active":""} onClick={()=>setActiveTab("map")}><MapIcon size={20}/><span>Карта</span></button>
         <button className={activeTab==="groups"?"active":""} onClick={()=>setActiveTab("groups")}><UsersRound size={20}/><span>Компании</span></button>
+        <button className={activeTab==="match"?"active":""} onClick={()=>setActiveTab("match")}><Heart size={20}/><span>Подбор</span></button>
         <button className={activeTab==="messages"?"active":""} onClick={()=>setActiveTab("messages")}><MessageCircle size={20}/><span>Чаты</span></button>
         <button className={activeTab==="profile"?"active":""} onClick={()=>setActiveTab("profile")}><UserRound size={20}/><span>Профиль</span></button>
       </nav>
