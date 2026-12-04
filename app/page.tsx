@@ -66,7 +66,7 @@ export default function Home() {
 
       <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse"/> НЕ ПРОПУСКАЙ СВОИХ ЛЮДЕЙ</div>
+          <div className="eyebrow"><span className="pulse"/> BIS 0.3 · ПРОСТРАНСТВО СОБЫТИЙ</div>
           <h1>События лучше,<br/><span>когда вы вместе.</span></h1>
           <p>Находи компанию на концерты, матчи и фестивали. Общие интересы — отличный повод встретиться в реальном мире.</p>
           <div className="hero-actions">
