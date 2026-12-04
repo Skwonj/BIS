@@ -6,6 +6,8 @@ BIS is an event discovery and community concept for finding company at concerts,
 
 - Responsive Russian-language landing and event discovery page
 - Event cards with detail dialogs
+- BIS Map: city selector, OpenStreetMap view and event list for four demo cities
+- BIS Match: selectable interests and demo-profile overlap cards
 - Category filters and text search
 - Session-only "join the group" interaction
 - Community and safety information
@@ -31,6 +33,13 @@ This first version is a frontend prototype. Event data is demo content in `app/p
 3. Add authentication and profile controls.
 4. Add event creation, reporting and moderation workflows.
 5. Add real attendee groups and messaging only after safety and privacy controls are designed.
+
+## BIS Map and BIS Match (demo)
+
+- BIS Map provides a city-level map view for Moscow, Saint Petersburg, Kazan and Yekaterinburg, with a matching event list.
+- The map currently marks the city center, not each venue. Exact venue pins require verified venue coordinates and should not be inferred from venue names.
+- BIS Match filters simulated profiles by interests selected by the visitor. It does not expose contact details or precise location and does not send real messages.
+- Both features currently use local demo data and browser-session state; they are not backed by accounts or a database.
 
 ## BIS+ demo subscription (planned)
 
