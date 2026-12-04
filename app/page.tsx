@@ -57,6 +57,13 @@ export default function Home() {
   const [spacePhase, setSpacePhase] = useState<"До" | "Во время" | "После">("До");
   const [savedEvents, setSavedEvents] = useState<number[]>([]);
   const [joinedGroups, setJoinedGroups] = useState<string[]>([]);
+  const [activeChat, setActiveChat] = useState("event");
+  const [chatDraft, setChatDraft] = useState("");
+  const [chatMessages, setChatMessages] = useState<Record<string, {from:string;text:string;time:string}[]>>({
+    event:[{from:"Алекс",text:"Всем привет! Кто уже определился со временем встречи?",time:"14:20"},{from:"Ты",text:"Предлагаю встретиться у главного входа за 20 минут до начала.",time:"14:24"}],
+    mira:[{from:"Мира",text:"Привет! Видела, что тебе тоже интересна альтернатива. Какие концерты планируешь?",time:"Вчера"}],
+    group:[{from:"Никита",text:"Скинул список событий на выходные в описание группы.",time:"Вчера"}]
+  });
   const [showGroupCreate, setShowGroupCreate] = useState(false);
   const [groupName, setGroupName] = useState("");
   const [groupPlan, setGroupPlan] = useState("");
@@ -92,6 +99,7 @@ export default function Home() {
           <a className="nav-link" href="#groups"><Users size={17}/> Компании</a>
           <a className="nav-link" href="#map"><MapIcon size={17}/> Карта</a>
           <a className="nav-link" href="#match"><Heart size={17}/> Подбор</a>
+          <a className="nav-link" href="#messages"><MessageCircle size={17}/> Сообщения</a>
           <a className="nav-link" href="#how"><Users size={17}/> Как это работает</a>
           <a className="nav-link" href="#safety"><ShieldCheck size={17}/> Безопасность</a>
         </nav>
@@ -210,6 +218,35 @@ export default function Home() {
           </article>)}
         </div>
         <p className="demo-caption"><ShieldCheck size={14}/> Это демонстрационные компании. Заявки пока сохраняются только в текущем сеансе.</p>
+      </section>
+
+      <section className="messages-section" id="messages">
+        <div className="section-heading">
+          <div><div className="eyebrow">ОБЩАЙСЯ ДО ВСТРЕЧИ И ПОСЛЕ</div><h2>BIS Messages<span>.</span></h2><p>Обсуждай планы в личных и групповых чатах.</p></div>
+          <span className="messages-demo-label">ИНТЕРАКТИВНОЕ ДЕМО</span>
+        </div>
+        <div className="messenger-shell">
+          <aside className="messenger-sidebar">
+            <div className="messenger-sidebar-head"><strong>Чаты</strong><span>3</span></div>
+            <button className={activeChat==="event"?"chat-preview active":"chat-preview"} onClick={()=>setActiveChat("event")}><span className="chat-avatar purple"><UsersRound size={17}/></span><span className="chat-preview-copy"><strong>Концерт · общая компания</strong><small>Алекс: Встречаемся у входа?</small></span><small className="chat-time">14:24</small></button>
+            <button className={activeChat==="mira"?"chat-preview active":"chat-preview"} onClick={()=>setActiveChat("mira")}><span className="chat-avatar blue">М</span><span className="chat-preview-copy"><strong>Мира</strong><small>Какие концерты планируешь?</small></span><small className="chat-time">Вчера</small></button>
+            <button className={activeChat==="group"?"chat-preview active":"chat-preview"} onClick={()=>setActiveChat("group")}><span className="chat-avatar orange"><Users size={17}/></span><span className="chat-preview-copy"><strong>Открываем новое</strong><small>Список событий на выходные</small></span><small className="chat-time">Вчера</small></button>
+            <div className="messenger-safety"><ShieldCheck size={16}/><span>Личные чаты доступны только после взаимного согласия. В демо все собеседники вымышленные.</span></div>
+          </aside>
+          <div className="messenger-conversation">
+            <div className="conversation-head"><span className="chat-avatar purple">{activeChat==="event"||activeChat==="group"?<UsersRound size={17}/>:"М"}</span><div><strong>{activeChat==="event"?"Концерт · общая компания":activeChat==="mira"?"Мира":"Открываем новое"}</strong><small>{activeChat==="mira"?"Личный чат · демо": "Групповой чат · демо"}</small></div><button className="conversation-menu" onClick={()=>setNotice("В полной версии здесь будут настройки чата, блокировка и жалоба.")}>•••</button></div>
+            <div className="conversation-messages">
+              <div className="chat-date">СЕГОДНЯ</div>
+              {(chatMessages[activeChat]||[]).map((message,index)=><div key={index} className={message.from==="Ты"?"chat-message own":"chat-message"}><small>{message.from}</small><p>{message.text}</p><time>{message.time}</time></div>)}
+            </div>
+            <form className="message-composer" onSubmit={e=>{e.preventDefault();if(!chatDraft.trim())return;setChatMessages(v=>({...v,[activeChat]:[...(v[activeChat]||[]),{from:"Ты",text:chatDraft.trim(),time:"Сейчас"}]}));setChatDraft("");}}>
+              <input value={chatDraft} onChange={e=>setChatDraft(e.target.value)} placeholder="Напиши сообщение..." aria-label="Текст сообщения"/>
+              <button type="submit" disabled={!chatDraft.trim()} aria-label="Отправить сообщение"><ArrowRight size={17}/></button>
+            </form>
+            <p className="messenger-demo-note">Сообщения сохраняются только в состоянии этой страницы. Это не настоящая доставка сообщений.</p>
+          </div>
+        </div>
+        <p className="match-privacy"><ShieldCheck size={15}/> В реальной версии добавим согласие на переписку, блокировку, жалобы, модерацию и защищённое хранение. Не отправляй в демо личные данные.</p>
       </section>
 
       <section className="how-section" id="how">
