@@ -69,7 +69,10 @@ export default function Home() {
         <a className="brand" href="#" aria-label="BIS главная"><span className="brand-mark">B</span><span>BIS<span className="brand-dot">.</span></span></a>
         <nav className={mobileMenu ? "nav nav-open" : "nav"}>
           <a className="nav-link active" href="#events"><Compass size={17}/> События</a>
-          <a className="nav-link" href="#groups"><Users size={17}/> Компании</a>\n          <a className="nav-link" href="#how"><Users size={17}/> Как это работает</a>
+          <a className="nav-link" href="#groups"><Users size={17}/> Компании</a>
+          <a className="nav-link" href="#map"><MapIcon size={17}/> Карта</a>
+          <a className="nav-link" href="#match"><HeartHandshake size={17}/> Подбор</a>
+          <a className="nav-link" href="#how"><Users size={17}/> Как это работает</a>
           <a className="nav-link" href="#safety"><ShieldCheck size={17}/> Безопасность</a>
         </nav>
         <div className="top-actions">
