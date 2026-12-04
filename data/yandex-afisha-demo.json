@@ -1,0 +1,80 @@
+[
+  {
+    "id": 101,
+    "title": "Friendly Thug 52 Ngg",
+    "category": "Музыка",
+    "date": "ПТ, 11 ДЕК",
+    "time": "19:00",
+    "place": "ЦСКА Арена",
+    "city": "Москва",
+    "attendees": 0,
+    "capacity": 0,
+    "price": "Цена на Афише",
+    "image": "🎤",
+    "accent": "violet",
+    "description": "Концерт Friendly Thug 52 Ngg. Дата, время и площадка указаны в открытой декабрьской афише Яндекса; перед посещением проверь актуальные детали по ссылке на источник.",
+    "tags": [
+      "Хип-хоп",
+      "Концерт",
+      "Демо"
+    ],
+    "startsAt": "2026-12-11T19:00:00+03:00",
+    "status": "published",
+    "sourceName": "Яндекс Афиша",
+    "sourceUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+    "sourceItemUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+    "verifiedAt": "2026-12-04T00:00:00Z"
+  },
+  {
+    "id": 102,
+    "title": "Boulevard Depo",
+    "category": "Музыка",
+    "date": "СБ, 12 ДЕК",
+    "time": "20:00",
+    "place": "VK Stadium",
+    "city": "Москва",
+    "attendees": 0,
+    "capacity": 0,
+    "price": "Цена на Афише",
+    "image": "🔊",
+    "accent": "pink",
+    "description": "Концерт Boulevard Depo. Дата и площадка взяты из открытой декабрьской афиши Яндекса; перед посещением проверь актуальные детали по ссылке на источник.",
+    "tags": [
+      "Хип-хоп",
+      "Концерт",
+      "Демо"
+    ],
+    "startsAt": "2026-12-12T20:00:00+03:00",
+    "status": "published",
+    "sourceName": "Яндекс Афиша",
+    "sourceUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+    "sourceItemUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+    "verifiedAt": "2026-12-04T00:00:00Z"
+  },
+  {
+    "id": 103,
+    "title": "Вселенная Ханса Циммера",
+    "category": "Музыка",
+    "date": "ВС, 13 ДЕК",
+    "time": "Уточнить",
+    "place": "ЦСКА Арена",
+    "city": "Москва",
+    "attendees": 0,
+    "capacity": 0,
+    "price": "Цена на Афише",
+    "image": "🎼",
+    "accent": "blue",
+    "description": "Концертная программа с музыкой Ханса Циммера. В афише указано 13 декабря; время и актуальные условия посещения проверь на странице источника.",
+    "tags": [
+      "Саундтреки",
+      "Оркестр",
+      "Демо"
+    ],
+    "startsAt": "2026-12-13T12:00:00+03:00",
+    "status": "published",
+    "sourceName": "Яндекс Афиша",
+    "sourceUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+    "sourceItemUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+    "verifiedAt": "2026-12-04T00:00:00Z"
+  }
+]
