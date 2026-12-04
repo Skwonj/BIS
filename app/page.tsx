@@ -110,7 +110,7 @@ export default function Home() {
               <button className="event-title" onClick={() => setSpaceEvent(event)}>{event.title}</button>
               <p className="event-place">{event.place}</p>
               <div className="event-bottom"><span className="attendees"><Users size={15}/>{event.attendees + (joined.includes(event.id) ? 1 : 0)} идут</span><span className="event-price">{event.price}</span></div>
-              <button className={joined.includes(event.id) ? "join-btn joined" : "join-btn"} onClick={() => toggleJoin(event.id)}>{joined.includes(event.id) ? <><Check size={16}/> Вы с нами</> : <>Найти компанию <ArrowRight size={15}/></>}</button>
+              <button className={joined.includes(event.id) ? "join-btn joined" : "join-btn"} onClick={() => { if (!joined.includes(event.id)) setJoined((current) => [...current, event.id]); setSpaceEvent(event); }}>{joined.includes(event.id) ? <><Users size={16}/> Открыть пространство</> : <>Найти компанию <ArrowRight size={15}/></>}</button>
             </div>
           </article>
         ))}</div> : <div className="empty-state"><Search size={25}/><h3>Ничего не нашлось</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p></div>}
