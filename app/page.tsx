@@ -5,7 +5,7 @@ import eventData from "@/data/events.json";
 import {
   ArrowRight, Bell, CalendarDays, Check, ChevronDown, Compass, Heart, Bookmark,
   MapPin, Menu, Plus, Search, ShieldCheck, SlidersHorizontal, Sparkles,
-  Ticket, Users, X, MessageCircle, UsersRound, Map as MapIcon
+  Ticket, Users, X, MessageCircle, UsersRound, Map as MapIcon, Newspaper, UserRound
 } from "lucide-react";
 
 type Category = "Все" | "Музыка" | "Спорт" | "Фестивали" | "Город";
@@ -48,6 +48,8 @@ export default function Home() {
   const [selected, setSelected] = useState<EventItem | null>(null);
   const [showCreate, setShowCreate] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [likedNews, setLikedNews] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [spaceEvent, setSpaceEvent] = useState<EventItem | null>(null);
   const [requests, setRequests] = useState<string[]>([]);
@@ -68,6 +70,11 @@ export default function Home() {
   const [groupName, setGroupName] = useState("");
   const [groupPlan, setGroupPlan] = useState("");
   const [groupCity, setGroupCity] = useState("Москва");
+  const newsPosts = [
+    {id:"weekend", label:"АФИША НЕДЕЛИ", date:"Сегодня", title:"Что происходит в городе на этих выходных", body:"Собрали музыкальные события, фестивали и встречи сообщества BIS. Выбирай событие и находи компанию.", emoji:"🎟️", tone:"violet"},
+    {id:"community", label:"СООБЩЕСТВО", date:"Вчера", title:"Идти вместе — проще начать разговор", body:"В BIS можно присоединиться к открытой компании, заранее обсудить план и договориться о встрече в публичном месте.", emoji:"🫶", tone:"blue"},
+    {id:"update", label:"ОБНОВЛЕНИЕ BIS", date:"2 дня назад", title:"Карта и подбор интересов уже в демо", body:"Проверяй события по городам, отмечай интересы и сохраняй понравившиеся события. Данные пока демонстрационные.", emoji:"🗺️", tone:"orange"}
+  ];
   const demoGroups = [
     {id:"rap",name:"На рэп без пафоса",event:"Friendly Thug 52 Ngg",city:"Москва",members:8,tag:"Хип-хоп",description:"Ищем компанию, чтобы вместе прийти и обсудить выступление после концерта."},
     {id:"indie",name:"Открываем новое",event:"Музыкальные события декабря",city:"Санкт-Петербург",members:5,tag:"Инди",description:"Ходим на небольшие концерты, фестивали и делимся находками."},
@@ -128,6 +135,12 @@ export default function Home() {
           <div className="floating-note note-one"><Sparkles size={15}/> Твои люди рядом</div>
           <div className="floating-note note-two"><Users size={15}/> 128 идут</div>
         </div>
+      </section>
+
+      <section className="feed-section" id="feed">
+        <div className="section-heading"><div><div className="eyebrow">BIS COMMUNITY</div><h2>Лента<span>.</span></h2><p>Новости проекта, подборки событий и жизнь сообщества.</p></div><span className="messages-demo-label">ДЕМО-ЛЕНТА</span></div>
+        <div className="news-feed">{newsPosts.map(post=><article className="news-card" key={post.id}><div className={"news-art " + post.tone}>{post.emoji}</div><div className="news-copy"><div className="news-meta"><span>{post.label}</span><time>{post.date}</time></div><h3>{post.title}</h3><p>{post.body}</p><div className="news-actions"><button className={likedNews.includes(post.id)?"news-like liked":"news-like"} onClick={()=>setLikedNews(v=>v.includes(post.id)?v.filter(x=>x!==post.id):[...v,post.id])}><Heart size={15} fill={likedNews.includes(post.id)?"currentColor":"none"}/>{likedNews.includes(post.id)?"Нравится":"Нравится"}</button><a href={post.id==="weekend"?"#events":post.id==="community"?"#groups":"#map"}>{post.id==="weekend"?"К событиям":post.id==="community"?"К компаниям":"Открыть карту"} <ArrowRight size={14}/></a></div></div></article>)}</div>
+        <p className="demo-caption"><ShieldCheck size={14}/> Публикации в этой версии подготовлены для демонстрации. Настоящие новости и публикации пользователей подключим позже.</p>
       </section>
 
       <section className="stats-strip">
@@ -256,8 +269,17 @@ export default function Home() {
 
       <section className="safety-banner" id="safety"><div className="safety-icon"><ShieldCheck size={25}/></div><div><span className="eyebrow">СНАЧАЛА — БЕЗОПАСНОСТЬ</span><h2>Знакомься с уважением.<br/>Встречайся в безопасных местах.</h2><p>Публичные площадки, уважение к границам и возможность сообщить о проблеме — основа сообщества BIS.</p></div><a href="#safety">Принципы сообщества <ArrowRight size={16}/></a></section>
 
+      <nav className="bottom-nav" aria-label="Основная навигация">
+        <a href="#feed"><Newspaper size={20}/><span>Лента</span></a>
+        <a href="#events"><Compass size={20}/><span>События</span></a>
+        <a href="#map"><MapIcon size={20}/><span>Карта</span></a>
+        <a href="#messages"><MessageCircle size={20}/><span>Чаты</span></a>
+        <button onClick={()=>setShowSettings(true)}><UserRound size={20}/><span>Профиль</span></button>
+      </nav>
+
       <footer className="footer"><a className="brand" href="#"><span className="brand-mark">B</span><span>BIS<span className="brand-dot">.</span></span></a><span>Be there. Meet your people.</span><span>© 2026 BIS · Сделано для встреч в реальном мире</span></footer>
 
+      {showSettings && <div className="modal-backdrop" onClick={()=>setShowSettings(false)}><section className="modal settings-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setShowSettings(false)} aria-label="Закрыть"><X/></button><div className="eyebrow">ТВОЙ BIS</div><h2>Профиль и настройки</h2><p>В демо аккаунт ещё не подключён. Здесь будет управление профилем и предпочтениями.</p><div className="settings-row"><span className="settings-icon"><UserRound size={18}/></span><div><strong>Профиль</strong><small>Имя, фото и интересы</small></div><span>›</span></div><div className="settings-row"><span className="settings-icon"><Bell size={18}/></span><div><strong>Уведомления</strong><small>События, компании и сообщения</small></div><span>›</span></div><div className="settings-row"><span className="settings-icon"><ShieldCheck size={18}/></span><div><strong>Приватность и безопасность</strong><small>Видимость профиля и контроль контактов</small></div><span>›</span></div><button className="primary-btn full-btn" onClick={()=>{setShowSettings(false);setNotice("Настройки аккаунта появятся после подключения авторизации")}}>Понятно <Check size={16}/></button></section></div>}
       {notice && <div className="toast" role="status"><Check size={17}/>{notice}<button onClick={() => setNotice("")} aria-label="Закрыть"><X size={15}/></button></div>}
 
       {spaceEvent && <div className="modal-backdrop space-backdrop" onClick={() => {setSpaceEvent(null);setMessageTarget(null);}}><section className="space-modal" onClick={(e) => e.stopPropagation()}><header className="space-header"><button className="back-link" onClick={() => {setSpaceEvent(null);setMessageTarget(null);}}>← К событиям</button><button className="modal-close" onClick={() => {setSpaceEvent(null);setMessageTarget(null);}} aria-label="Закрыть"><X/></button><div className={"space-cover " + spaceEvent.accent}><span>{spaceEvent.image}</span><div><small>{spaceEvent.category} · {spaceEvent.date} · {spaceEvent.time}</small><h2>{spaceEvent.title}</h2><p><MapPin size={14}/>{spaceEvent.place}, {spaceEvent.city}</p></div></div><div className="space-summary"><div><strong>Пространство события</strong><span>Здесь люди собираются, чтобы найти компанию</span></div><span className="space-count"><Users size={15}/> 4 участника</span></div></header><div className="space-content"><div className="phase-tabs" role="tablist" aria-label="Этапы события">{(["До","Во время","После"] as const).map(phase=><button key={phase} role="tab" aria-selected={spacePhase===phase} className={spacePhase===phase ? "phase-tab active" : "phase-tab"} onClick={()=>setSpacePhase(phase)}>{phase}</button>)}</div><div className="phase-panel"><div className="phase-panel-icon">{spacePhase==="До" ? <CalendarDays size={18}/> : spacePhase==="Во время" ? <Ticket size={18}/> : <Sparkles size={18}/>}</div><div><strong>{spacePhase==="До" ? "Знакомимся и договариваемся" : spacePhase==="Во время" ? "На связи в день события" : "Делимся впечатлениями"}</strong><p>{spacePhase==="До" ? "Обсудите планы, предложите компанию и договоритесь встретиться в публичной точке площадки." : spacePhase==="Во время" ? "Уточняйте организационные детали, находите свою компанию и оставайтесь на связи без публикации личных контактов." : "Обсудите выступление, поделитесь впечатлениями и решите, на какие события сходить вместе дальше."}</p></div></div><div className="space-intro"><h3>{spacePhase==="До" ? "Кто собирается" : spacePhase==="Во время" ? "Участники на событии" : "Продолжить общение"}</h3><p>{spacePhase==="До" ? "Профили демо-участников. Возраст показан диапазоном, пол — только если человек сам его указал." : spacePhase==="Во время" ? "В реальной версии здесь появится добровольная отметка «я на месте» и чат компании." : "В реальной версии здесь будут общие фото и впечатления только от тех, кто разрешил ими делиться."}</p></div><div className="people-grid">{[{id:"alex",name:"Алекс",age:"16–17",gender:"Мужчина",emoji:"А",tags:["Хип-хоп","Живые концерты"],summary:"Чаще выбирает рэп-концерты и большие площадки. Любит заранее договориться о встрече и вместе послушать выступление.",history:"4 музыкальных события"},{id:"mira",name:"Мира",age:"16–17",gender:"Женщина",emoji:"М",tags:["Альтернатива","Фестивали"],summary:"В её истории много альтернативной музыки и фестивалей. Обычно ищет компанию, чтобы разделить впечатления и открыть новых артистов.",history:"6 музыкальных событий"},{id:"nik",name:"Никита",age:"16–17",gender:"Не указано",emoji:"Н",tags:["Электроника","Клубные лайвы"],summary:"Интересуется электронной сценой и лайв-сетами. Предпочитает спокойное общение и заранее согласованный план.",history:"3 музыкальных события"},{id:"lena",name:"Лена",age:"16–17",gender:"Женщина",emoji:"Л",tags:["Инди","Оркестровая музыка"],summary:"Посещает инди-концерты и музыкальные программы. Любит обсуждать музыку после выступления и ходить небольшой компанией.",history:"5 музыкальных событий"}].map(person => <article className="person-card" key={person.id}><div className="person-top"><span className="person-avatar">{person.emoji}</span><div><h4>{person.name}</h4><span>{person.age} · {person.gender}</span></div><span className="ai-mark"><Sparkles size={13}/> AI</span></div><div className="person-tags">{person.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="ai-summary"><strong><Sparkles size={13}/> Кратко об интересах</strong><p>{person.summary}</p><small>Основано на {person.history}; демо-данные</small></div><div className="person-actions"><button className={requests.includes(person.id) ? "invite-btn sent" : "invite-btn"} disabled={requests.includes(person.id) || passed.includes(person.id)} onClick={() => {setRequests(v=>[...v,person.id]);setNotice("Предложение компании отправлено (демо)");}}>{requests.includes(person.id) ? "Предложение отправлено" : "Предложить компанию"}</button><button className="message-btn" disabled={passed.includes(person.id)} onClick={() => setMessageTarget(messageTarget===person.id ? null : person.id)}>Написать</button><button className="pass-btn" disabled={requests.includes(person.id) || passed.includes(person.id)} onClick={() => {setPassed(v=>[...v,person.id]);setNotice("Профиль скрыт из этой подборки");}}>Не хочу вместе</button></div>{messageTarget===person.id && <div className="message-box"><input value={messageDraft} onChange={e=>setMessageDraft(e.target.value)} placeholder="Напиши предложение..." /><button onClick={()=>{setMessageTarget(null);setMessageDraft("");setNotice("В демо переписка не отправляется");}}>Отправить</button></div>}</article>)}</div><p className="space-privacy"><ShieldCheck size={16}/> В реальной версии профили будут видны по настройкам приватности. Никаких точных адресов, контактов или скрытых выводов ИИ.</p></div></section></div>}
