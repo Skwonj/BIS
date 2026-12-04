@@ -3,10 +3,12 @@ name: Deploy BIS to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,6 +28,17 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Refresh event catalog and archive
+        run: npm run events:sync
+      - name: Commit updated event data
+        run: |
+          if ! git diff --quiet -- data/events.json data/archive.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/events.json data/archive.json
+            git commit -m "chore: refresh BIS event catalog"
+            git push
+          fi
       - name: Build static site
         run: npm run build
       - name: Upload Pages artifact
