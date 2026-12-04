@@ -22,6 +22,22 @@ const events: EventItem[] = eventData as EventItem[];
 
 const categories: Category[] = ["Все", "Музыка", "Спорт", "Фестивали", "Город"];
 
+
+const mapCenters: Record<string, {lat:number; lon:number; bbox:string}> = {
+  "Москва": {lat:55.751244, lon:37.618423, bbox:"37.35,55.55,37.85,55.9"},
+  "Санкт-Петербург": {lat:59.9386, lon:30.3141, bbox:"30.05,59.8,30.55,60.05"},
+  "Казань": {lat:55.7961, lon:49.1064, bbox:"48.9,55.68,49.3,55.9"},
+  "Екатеринбург": {lat:56.8389, lon:60.6057, bbox:"60.4,56.75,60.8,56.95"}
+};
+
+const interestOptions = ["Хип-хоп", "Концерт", "Фестивали", "Альтернатива", "Инди", "Электроника", "Оркестр", "Спорт"];
+const matchProfiles = [
+  {id:"alex", name:"Алекс", initial:"А", age:"16–17", interests:["Хип-хоп","Концерт","Фестивали"], about:"Любит живые выступления и большие музыкальные события."},
+  {id:"mira", name:"Мира", initial:"М", age:"16–17", interests:["Альтернатива","Фестивали","Инди"], about:"Ищет новые группы и небольшие фестивали."},
+  {id:"nikita", name:"Никита", initial:"Н", age:"16–17", interests:["Электроника","Концерт","Хип-хоп"], about:"Интересуется электронной музыкой и концертами."},
+  {id:"lena", name:"Лена", initial:"Л", age:"16–17", interests:["Инди","Оркестр","Концерт"], about:"Ходит на инди-концерты и оркестровые программы."}
+];
+
 export default function Home() {
   const [category, setCategory] = useState<Category>("Все");
   const [query, setQuery] = useState("");
@@ -50,6 +66,10 @@ export default function Home() {
     {id:"indie",name:"Открываем новое",event:"Музыкальные события декабря",city:"Санкт-Петербург",members:5,tag:"Инди",description:"Ходим на небольшие концерты, фестивали и делимся находками."},
     {id:"sport",name:"Смотрим вместе",event:"Спортивные матчи",city:"Казань",members:12,tag:"Спорт",description:"Собираемся небольшими группами на матчи и поддерживаем команды."}
   ];
+
+  const mapCenter = mapCenters[mapCity] ?? mapCenters["Москва"];
+  const cityEvents = events.filter((event) => event.city === mapCity);
+  const activeMapEvent = cityEvents.find((event) => event.id === mapEventId) ?? null;
 
   const filtered = useMemo(() => events.filter((event) => {
     const matchesCategory = category === "Все" || event.category === category;
