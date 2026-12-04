@@ -15,6 +15,7 @@ type EventItem = {
   price: string; image: string; accent: string; description: string;
   tags: string[];
   sourceUrl?: string;
+  sourceName?: string;
 };
 
 const events: EventItem[] = eventData as EventItem[];
@@ -110,7 +111,7 @@ export default function Home() {
           </div>
           <label className="search-box"><Search size={18}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Событие, место или интерес..."/><SlidersHorizontal size={17} className="search-filter"/></label>
         </div>
-        <div className="results-line"><span>{filtered.length} событий</span><button onClick={() => {setCategory("Все"); setQuery("");}}>Сбросить фильтры <X size={13}/></button></div>
+        <div className="results-line"><span>{filtered.length} событий · 4 города</span><button onClick={() => {setCategory("Все"); setQuery("");}}>Сбросить фильтры <X size={13}/></button></div>
         {filtered.length ? <div className="event-grid">{filtered.map((event) => (
           <article className="event-card" key={event.id}>
             <button className={"event-visual " + event.accent} onClick={() => setSpaceEvent(event)} aria-label={"Подробнее: " + event.title}>
@@ -120,6 +121,7 @@ export default function Home() {
               <div className="event-meta"><span><CalendarDays size={14}/>{event.time}</span><span><MapPin size={14}/>{event.city}</span></div>
               <button className="event-title" onClick={() => setSpaceEvent(event)}>{event.title}</button>\n              <button className={savedEvents.includes(event.id) ? "save-event saved" : "save-event"} onClick={() => setSavedEvents(v=>v.includes(event.id)?v.filter(x=>x!==event.id):[...v,event.id])}><Bookmark size={14} fill={savedEvents.includes(event.id) ? "currentColor" : "none"}/>{savedEvents.includes(event.id)?"Сохранено":"В избранное"}</button>
               <p className="event-place">{event.place}</p>
+              {event.sourceUrl && <a className="source-link" href={event.sourceUrl} target="_blank" rel="noreferrer">Источник: Яндекс Афиша ↗</a>}
               <div className="event-bottom"><span className="attendees"><Users size={15}/>{event.attendees + (joined.includes(event.id) ? 1 : 0)} идут</span><span className="event-price">{event.price}</span></div>
               <button className={joined.includes(event.id) ? "join-btn joined" : "join-btn"} onClick={() => { if (!joined.includes(event.id)) setJoined((current) => [...current, event.id]); setSpaceEvent(event); }}>{joined.includes(event.id) ? <><Users size={16}/> Открыть пространство</> : <>Найти компанию <ArrowRight size={15}/></>}</button>
             </div>
