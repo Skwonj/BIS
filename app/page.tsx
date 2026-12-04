@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import eventData from "@/data/events.json";
 import {
   ArrowRight, Bell, CalendarDays, Check, ChevronDown, Compass, Heart,
   MapPin, Menu, Plus, Search, ShieldCheck, SlidersHorizontal, Sparkles,
@@ -13,16 +14,10 @@ type EventItem = {
   time: string; place: string; city: string; attendees: number; capacity: number;
   price: string; image: string; accent: string; description: string;
   tags: string[];
+  sourceUrl?: string;
 };
 
-const events: EventItem[] = [
-  { id: 1, title: "Ночной лайв: новые имена", category: "Музыка", date: "СБ, 14 ДЕК", time: "19:00", place: "Завод «Станция»", city: "Москва", attendees: 128, capacity: 250, price: "от 1 200 ₽", image: "🎸", accent: "violet", description: "Вечер независимой музыки, свежих артистов и людей, которым близок один звук. Приходи послушать и найти компанию на концерт.", tags: ["Инди", "Живая музыка", "18+"] },
-  { id: 2, title: "Большая игра: дерби", category: "Спорт", date: "ВС, 15 ДЕК", time: "16:30", place: "Арена «Север»", city: "Москва", attendees: 86, capacity: 180, price: "от 900 ₽", image: "🏟️", accent: "blue", description: "Смотрим главное дерби сезона вместе. Можно присоединиться к небольшой компании болельщиков и обсудить матч после финального свистка.", tags: ["Футбол", "Болельщики", "Матч"] },
-  { id: 3, title: "Winter City Fest", category: "Фестивали", date: "СБ, 21 ДЕК", time: "13:00", place: "Парк «Хлебный»", city: "Москва", attendees: 214, capacity: 400, price: "Бесплатно", image: "❄️", accent: "cyan", description: "Зимний городской фестиваль: музыка, локальные бренды, еда и активности на свежем воздухе.", tags: ["Open air", "Маркет", "Зима"] },
-  { id: 4, title: "Фото-прогулка по центру", category: "Город", date: "ВС, 22 ДЕК", time: "12:00", place: "Манежная площадь", city: "Москва", attendees: 32, capacity: 60, price: "Бесплатно", image: "📷", accent: "orange", description: "Неспешная прогулка по красивым улицам города. Берём камеры или телефоны, делимся идеями и фотографируем.", tags: ["Прогулка", "Фото", "Днём"] },
-  { id: 5, title: "Bass & Lights", category: "Музыка", date: "ПТ, 27 ДЕК", time: "20:00", place: "Клуб «Порт»", city: "Москва", attendees: 173, capacity: 300, price: "от 1 500 ₽", image: "🔊", accent: "pink", description: "Электронная музыка, визуальное шоу и открытая площадка для знакомства с единомышленниками.", tags: ["Электроника", "DJ set", "Ночь"] },
-  { id: 6, title: "Скейт-сессия в крытом парке", category: "Спорт", date: "СБ, 28 ДЕК", time: "15:00", place: "Скейт-парк «Волна»", city: "Москва", attendees: 47, capacity: 90, price: "от 500 ₽", image: "🛹", accent: "lime", description: "Открытая сессия для райдеров и зрителей. Поддерживаем друг друга, знакомимся и делимся опытом.", tags: ["Скейт", "Комьюнити", "Indoor"] }
-];
+const events: EventItem[] = eventData as EventItem[];
 
 const categories: Category[] = ["Все", "Музыка", "Спорт", "Фестивали", "Город"];
 
@@ -126,7 +121,7 @@ export default function Home() {
 
       {notice && <div className="toast" role="status"><Check size={17}/>{notice}<button onClick={() => setNotice("")} aria-label="Закрыть"><X size={15}/></button></div>}
 
-      {selected && <div className="modal-backdrop" onClick={() => setSelected(null)}><section className="modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Закрыть"><X/></button><div className={"modal-art " + selected.accent}>{selected.image}</div><div className="modal-body"><span className="eyebrow">{selected.category} · {selected.date} · {selected.time}</span><h2>{selected.title}</h2><p className="modal-place"><MapPin size={16}/>{selected.place}, {selected.city}</p><p>{selected.description}</p><div className="tag-row">{selected.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="modal-attendees"><Users size={17}/>{selected.attendees} участников планируют пойти</div><button className="primary-btn full-btn" onClick={() => toggleJoin(selected.id)}>{joined.includes(selected.id) ? "Вы уже в компании" : "Присоединиться"} <ArrowRight size={16}/></button><small className="modal-note">Демо-режим: отметка сохраняется только в текущем сеансе.</small></div></section></div>}
+      {selected && <div className="modal-backdrop" onClick={() => setSelected(null)}><section className="modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Закрыть"><X/></button><div className={"modal-art " + selected.accent}>{selected.image}</div><div className="modal-body"><span className="eyebrow">{selected.category} · {selected.date} · {selected.time}</span><h2>{selected.title}</h2><p className="modal-place"><MapPin size={16}/>{selected.place}, {selected.city}</p><p>{selected.description}</p><div className="tag-row">{selected.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="modal-attendees"><Users size={17}/>{selected.attendees} участников планируют пойти</div><button className="primary-btn full-btn" onClick={() => toggleJoin(selected.id)}>{joined.includes(selected.id) ? "Вы уже в компании" : "Присоединиться"} <ArrowRight size={16}/></button><small className="modal-note">Демо-режим: отметка сохраняется только в текущем сеансе.</small>{selected.sourceUrl && <a className="modal-note" href={selected.sourceUrl} target="_blank" rel="noreferrer">Источник: Яндекс Афиша ↗</a>}</div></section></div>}
 
       {showCreate && <div className="modal-backdrop" onClick={() => setShowCreate(false)}><section className="modal create-modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setShowCreate(false)} aria-label="Закрыть"><X/></button><div className="eyebrow">СООБЩЕСТВО BIS</div><h2>Предложить событие</h2><p>Форма создания событий появится после подключения аккаунтов и модерации. Пока можешь выбрать событие из каталога.</p><button className="primary-btn full-btn" onClick={() => setShowCreate(false)}>Понятно <Check size={16}/></button></section></div>}
     </main>
