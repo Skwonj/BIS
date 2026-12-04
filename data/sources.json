@@ -1,5 +1,15 @@
 {
   "version": 1,
-  "description": "Approved public RSS/Atom/ICS feeds. Add only feeds whose terms allow automated access.",
-  "sources": []
+  "description": "Демо-источники. Яндекс Афиша используется как публичная ссылка-источник; данные в snapshot вручную проверяются и не скачиваются автоматически.",
+  "sources": [
+    {
+      "id": "yandex-afisha-demo",
+      "name": "Яндекс Афиша — демо-снимок",
+      "type": "json",
+      "path": "../data/yandex-afisha-demo.json",
+      "enabled": true,
+      "sourceUrl": "https://afisha.yandex.ru/moscow/concert/dec",
+      "note": "Публичная страница используется как справочный источник. Без партнёрского доступа автоматическое получение каталога не заявляется."
+    }
+  ]
 }
