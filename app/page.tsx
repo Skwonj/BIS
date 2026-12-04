@@ -3,9 +3,9 @@
 import { useMemo, useState } from "react";
 import eventData from "@/data/events.json";
 import {
-  ArrowRight, Bell, CalendarDays, Check, ChevronDown, Compass, Heart,
+  ArrowRight, Bell, CalendarDays, Check, ChevronDown, Compass, Heart, Bookmark,
   MapPin, Menu, Plus, Search, ShieldCheck, SlidersHorizontal, Sparkles,
-  Ticket, Users, X
+  Ticket, Users, X, MessageCircle, UsersRound
 } from "lucide-react";
 
 type Category = "Все" | "Музыка" | "Спорт" | "Фестивали" | "Город";
@@ -35,6 +35,17 @@ export default function Home() {
   const [messageDraft, setMessageDraft] = useState("");
   const [messageTarget, setMessageTarget] = useState<string | null>(null);
   const [spacePhase, setSpacePhase] = useState<"До" | "Во время" | "После">("До");
+  const [savedEvents, setSavedEvents] = useState<number[]>([]);
+  const [joinedGroups, setJoinedGroups] = useState<string[]>([]);
+  const [showGroupCreate, setShowGroupCreate] = useState(false);
+  const [groupName, setGroupName] = useState("");
+  const [groupPlan, setGroupPlan] = useState("");
+  const [groupCity, setGroupCity] = useState("Москва");
+  const demoGroups = [
+    {id:"rap",name:"На рэп без пафоса",event:"Friendly Thug 52 Ngg",city:"Москва",members:8,tag:"Хип-хоп",description:"Ищем компанию, чтобы вместе прийти и обсудить выступление после концерта."},
+    {id:"indie",name:"Открываем новое",event:"Музыкальные события декабря",city:"Санкт-Петербург",members:5,tag:"Инди",description:"Ходим на небольшие концерты, фестивали и делимся находками."},
+    {id:"sport",name:"Смотрим вместе",event:"Спортивные матчи",city:"Казань",members:12,tag:"Спорт",description:"Собираемся небольшими группами на матчи и поддерживаем команды."}
+  ];
 
   const filtered = useMemo(() => events.filter((event) => {
     const matchesCategory = category === "Все" || event.category === category;
@@ -54,7 +65,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="BIS главная"><span className="brand-mark">B</span><span>BIS<span className="brand-dot">.</span></span></a>
         <nav className={mobileMenu ? "nav nav-open" : "nav"}>
           <a className="nav-link active" href="#events"><Compass size={17}/> События</a>
-          <a className="nav-link" href="#how"><Users size={17}/> Как это работает</a>
+          <a className="nav-link" href="#groups"><Users size={17}/> Компании</a>\n          <a className="nav-link" href="#how"><Users size={17}/> Как это работает</a>
           <a className="nav-link" href="#safety"><ShieldCheck size={17}/> Безопасность</a>
         </nav>
         <div className="top-actions">
@@ -107,13 +118,30 @@ export default function Home() {
             </button>
             <div className="event-content">
               <div className="event-meta"><span><CalendarDays size={14}/>{event.time}</span><span><MapPin size={14}/>{event.city}</span></div>
-              <button className="event-title" onClick={() => setSpaceEvent(event)}>{event.title}</button>
+              <button className="event-title" onClick={() => setSpaceEvent(event)}>{event.title}</button>\n              <button className={savedEvents.includes(event.id) ? "save-event saved" : "save-event"} onClick={() => setSavedEvents(v=>v.includes(event.id)?v.filter(x=>x!==event.id):[...v,event.id])}><Bookmark size={14} fill={savedEvents.includes(event.id) ? "currentColor" : "none"}/>{savedEvents.includes(event.id)?"Сохранено":"В избранное"}</button>
               <p className="event-place">{event.place}</p>
               <div className="event-bottom"><span className="attendees"><Users size={15}/>{event.attendees + (joined.includes(event.id) ? 1 : 0)} идут</span><span className="event-price">{event.price}</span></div>
               <button className={joined.includes(event.id) ? "join-btn joined" : "join-btn"} onClick={() => { if (!joined.includes(event.id)) setJoined((current) => [...current, event.id]); setSpaceEvent(event); }}>{joined.includes(event.id) ? <><Users size={16}/> Открыть пространство</> : <>Найти компанию <ArrowRight size={15}/></>}</button>
             </div>
           </article>
         ))}</div> : <div className="empty-state"><Search size={25}/><h3>Ничего не нашлось</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p></div>}
+      </section>
+
+      <section className="groups-section" id="groups">
+        <div className="section-heading">
+          <div><div className="eyebrow">НЕ ОБЯЗАТЕЛЬНО ИДТИ ОДНОМУ</div><h2>Готовые компании<span>.</span></h2><p>Присоединяйся к общему плану или создай свой.</p></div>
+          <button className="outline-btn create-btn" onClick={() => setShowGroupCreate(true)}><Plus size={17}/> Создать компанию</button>
+        </div>
+        <div className="groups-grid">
+          {demoGroups.map(group => <article className="group-card" key={group.id}>
+            <div className="group-card-top"><span className="group-icon"><UsersRound size={21}/></span><span className="group-tag">{group.tag}</span></div>
+            <h3>{group.name}</h3><p className="group-event"><CalendarDays size={14}/>{group.event}</p>
+            <p className="group-description">{group.description}</p>
+            <div className="group-meta"><span><MapPin size={14}/>{group.city}</span><span><Users size={14}/>{group.members + (joinedGroups.includes(group.id) ? 1 : 0)} участников</span></div>
+            <button className={joinedGroups.includes(group.id) ? "join-btn joined" : "join-btn"} onClick={() => {setJoinedGroups(v=>v.includes(group.id)?v.filter(x=>x!==group.id):[...v,group.id]);setNotice(joinedGroups.includes(group.id)?"Ты вышел из компании":"Заявка на вступление отправлена (демо)");}}>{joinedGroups.includes(group.id)?"Вы в компании":"Присоединиться"} <ArrowRight size={15}/></button>
+          </article>)}
+        </div>
+        <p className="demo-caption"><ShieldCheck size={14}/> Это демонстрационные компании. Заявки пока сохраняются только в текущем сеансе.</p>
       </section>
 
       <section className="how-section" id="how">
@@ -129,6 +157,7 @@ export default function Home() {
 
       {spaceEvent && <div className="modal-backdrop space-backdrop" onClick={() => {setSpaceEvent(null);setMessageTarget(null);}}><section className="space-modal" onClick={(e) => e.stopPropagation()}><header className="space-header"><button className="back-link" onClick={() => {setSpaceEvent(null);setMessageTarget(null);}}>← К событиям</button><button className="modal-close" onClick={() => {setSpaceEvent(null);setMessageTarget(null);}} aria-label="Закрыть"><X/></button><div className={"space-cover " + spaceEvent.accent}><span>{spaceEvent.image}</span><div><small>{spaceEvent.category} · {spaceEvent.date} · {spaceEvent.time}</small><h2>{spaceEvent.title}</h2><p><MapPin size={14}/>{spaceEvent.place}, {spaceEvent.city}</p></div></div><div className="space-summary"><div><strong>Пространство события</strong><span>Здесь люди собираются, чтобы найти компанию</span></div><span className="space-count"><Users size={15}/> 4 участника</span></div></header><div className="space-content"><div className="phase-tabs" role="tablist" aria-label="Этапы события">{(["До","Во время","После"] as const).map(phase=><button key={phase} role="tab" aria-selected={spacePhase===phase} className={spacePhase===phase ? "phase-tab active" : "phase-tab"} onClick={()=>setSpacePhase(phase)}>{phase}</button>)}</div><div className="phase-panel"><div className="phase-panel-icon">{spacePhase==="До" ? <CalendarDays size={18}/> : spacePhase==="Во время" ? <Ticket size={18}/> : <Sparkles size={18}/>}</div><div><strong>{spacePhase==="До" ? "Знакомимся и договариваемся" : spacePhase==="Во время" ? "На связи в день события" : "Делимся впечатлениями"}</strong><p>{spacePhase==="До" ? "Обсудите планы, предложите компанию и договоритесь встретиться в публичной точке площадки." : spacePhase==="Во время" ? "Уточняйте организационные детали, находите свою компанию и оставайтесь на связи без публикации личных контактов." : "Обсудите выступление, поделитесь впечатлениями и решите, на какие события сходить вместе дальше."}</p></div></div><div className="space-intro"><h3>{spacePhase==="До" ? "Кто собирается" : spacePhase==="Во время" ? "Участники на событии" : "Продолжить общение"}</h3><p>{spacePhase==="До" ? "Профили демо-участников. Возраст показан диапазоном, пол — только если человек сам его указал." : spacePhase==="Во время" ? "В реальной версии здесь появится добровольная отметка «я на месте» и чат компании." : "В реальной версии здесь будут общие фото и впечатления только от тех, кто разрешил ими делиться."}</p></div><div className="people-grid">{[{id:"alex",name:"Алекс",age:"16–17",gender:"Мужчина",emoji:"А",tags:["Хип-хоп","Живые концерты"],summary:"Чаще выбирает рэп-концерты и большие площадки. Любит заранее договориться о встрече и вместе послушать выступление.",history:"4 музыкальных события"},{id:"mira",name:"Мира",age:"16–17",gender:"Женщина",emoji:"М",tags:["Альтернатива","Фестивали"],summary:"В её истории много альтернативной музыки и фестивалей. Обычно ищет компанию, чтобы разделить впечатления и открыть новых артистов.",history:"6 музыкальных событий"},{id:"nik",name:"Никита",age:"16–17",gender:"Не указано",emoji:"Н",tags:["Электроника","Клубные лайвы"],summary:"Интересуется электронной сценой и лайв-сетами. Предпочитает спокойное общение и заранее согласованный план.",history:"3 музыкальных события"},{id:"lena",name:"Лена",age:"16–17",gender:"Женщина",emoji:"Л",tags:["Инди","Оркестровая музыка"],summary:"Посещает инди-концерты и музыкальные программы. Любит обсуждать музыку после выступления и ходить небольшой компанией.",history:"5 музыкальных событий"}].map(person => <article className="person-card" key={person.id}><div className="person-top"><span className="person-avatar">{person.emoji}</span><div><h4>{person.name}</h4><span>{person.age} · {person.gender}</span></div><span className="ai-mark"><Sparkles size={13}/> AI</span></div><div className="person-tags">{person.tags.map(tag=><span key={tag}>{tag}</span>)}</div><div className="ai-summary"><strong><Sparkles size={13}/> Кратко об интересах</strong><p>{person.summary}</p><small>Основано на {person.history}; демо-данные</small></div><div className="person-actions"><button className={requests.includes(person.id) ? "invite-btn sent" : "invite-btn"} disabled={requests.includes(person.id) || passed.includes(person.id)} onClick={() => {setRequests(v=>[...v,person.id]);setNotice("Предложение компании отправлено (демо)");}}>{requests.includes(person.id) ? "Предложение отправлено" : "Предложить компанию"}</button><button className="message-btn" disabled={passed.includes(person.id)} onClick={() => setMessageTarget(messageTarget===person.id ? null : person.id)}>Написать</button><button className="pass-btn" disabled={requests.includes(person.id) || passed.includes(person.id)} onClick={() => {setPassed(v=>[...v,person.id]);setNotice("Профиль скрыт из этой подборки");}}>Не хочу вместе</button></div>{messageTarget===person.id && <div className="message-box"><input value={messageDraft} onChange={e=>setMessageDraft(e.target.value)} placeholder="Напиши предложение..." /><button onClick={()=>{setMessageTarget(null);setMessageDraft("");setNotice("В демо переписка не отправляется");}}>Отправить</button></div>}</article>)}</div><p className="space-privacy"><ShieldCheck size={16}/> В реальной версии профили будут видны по настройкам приватности. Никаких точных адресов, контактов или скрытых выводов ИИ.</p></div></section></div>}
 
+      {showGroupCreate && <div className="modal-backdrop" onClick={() => setShowGroupCreate(false)}><section className="modal create-modal" onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setShowGroupCreate(false)} aria-label="Закрыть"><X/></button><div className="eyebrow">НОВАЯ КОМПАНИЯ</div><h2>Собери своих</h2><p>Опиши общий план. В настоящей версии публикация будет доступна после входа и проверки настроек приватности.</p><label className="form-label">Название компании<input value={groupName} onChange={e=>setGroupName(e.target.value)} placeholder="Например, на концерт вместе"/></label><label className="form-label">Событие или план<input value={groupPlan} onChange={e=>setGroupPlan(e.target.value)} placeholder="Куда собираетесь?"/></label><label className="form-label">Город<input value={groupCity} onChange={e=>setGroupCity(e.target.value)} placeholder="Город"/></label><button className="primary-btn full-btn" disabled={!groupName.trim() || !groupPlan.trim() || !groupCity.trim()} onClick={()=>{setShowGroupCreate(false);setNotice("Черновик компании создан в демо. Для публикации подключим аккаунты и сервер.");setGroupName("");setGroupPlan("");}}>Создать черновик <Check size={16}/></button></section></div>}
       {showCreate && <div className="modal-backdrop" onClick={() => setShowCreate(false)}><section className="modal create-modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setShowCreate(false)} aria-label="Закрыть"><X/></button><div className="eyebrow">СООБЩЕСТВО BIS</div><h2>Предложить событие</h2><p>Форма создания событий появится после подключения аккаунтов и модерации. Пока можешь выбрать событие из каталога.</p><button className="primary-btn full-btn" onClick={() => setShowCreate(false)}>Понятно <Check size={16}/></button></section></div>}
     </main>
   );
