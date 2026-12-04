@@ -5,7 +5,7 @@ import eventData from "@/data/events.json";
 import {
   ArrowRight, Bell, CalendarDays, Check, ChevronDown, Compass, Heart, Bookmark,
   MapPin, Menu, Plus, Search, ShieldCheck, SlidersHorizontal, Sparkles,
-  Ticket, Users, X, MessageCircle, UsersRound
+  Ticket, Users, X, MessageCircle, UsersRound, Map as MapIcon
 } from "lucide-react";
 
 type Category = "Все" | "Музыка" | "Спорт" | "Фестивали" | "Город";
@@ -25,6 +25,9 @@ const categories: Category[] = ["Все", "Музыка", "Спорт", "Фес�
 export default function Home() {
   const [category, setCategory] = useState<Category>("Все");
   const [query, setQuery] = useState("");
+  const [mapCity, setMapCity] = useState("Москва");
+  const [mapEventId, setMapEventId] = useState<number | null>(null);
+  const [myInterests, setMyInterests] = useState<string[]>(["Хип-хоп", "Концерт"]);
   const [joined, setJoined] = useState<number[]>([]);
   const [selected, setSelected] = useState<EventItem | null>(null);
   const [showCreate, setShowCreate] = useState(false);
@@ -127,6 +130,46 @@ export default function Home() {
             </div>
           </article>
         ))}</div> : <div className="empty-state"><Search size={25}/><h3>Ничего не нашлось</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p></div>}
+      </section>
+
+
+      <section className="map-section" id="map">
+        <div className="section-heading">
+          <div><div className="eyebrow">ГОРОД В ДВИЖЕНИИ</div><h2>BIS Map<span>.</span></h2><p>Посмотри, какие события проходят в выбранном городе.</p></div>
+          <label className="city-select"><MapIcon size={16}/><select value={mapCity} onChange={e=>{setMapCity(e.target.value);setMapEventId(null);}}>{Object.keys(mapCenters).map(city=><option key={city}>{city}</option>)}</select></label>
+        </div>
+        <div className="map-layout">
+          <div className="map-frame">
+            <iframe title={"Карта событий — " + mapCity} src={"https://www.openstreetmap.org/export/embed.html?bbox=" + mapCenter.bbox + "&layer=mapnik&marker=" + mapCenter.lat + "%2C" + mapCenter.lon} loading="lazy" />
+            <a className="map-open-link" href={"https://www.openstreetmap.org/?mlat=" + mapCenter.lat + "&mlon=" + mapCenter.lon + "#map=12/" + mapCenter.lat + "/" + mapCenter.lon} target="_blank" rel="noreferrer">Открыть большую карту ↗</a>
+          </div>
+          <div className="map-event-list">
+            <div className="map-list-heading"><strong>События в городе</strong><span>{cityEvents.length}</span></div>
+            {cityEvents.map(event=><button key={event.id} className={activeMapEvent?.id===event.id?"map-event-row active":"map-event-row"} onClick={()=>setMapEventId(event.id)}>
+              <span className={"map-event-emoji " + event.accent}>{event.image}</span><span className="map-event-copy"><strong>{event.title}</strong><small>{event.date} · {event.place}</small></span><ArrowRight size={15}/>
+            </button>)}
+            {activeMapEvent && <div className="map-selected"><span>Выбрано событие</span><strong>{activeMapEvent.title}</strong><small>{activeMapEvent.place}, {activeMapEvent.city}</small>{activeMapEvent.sourceUrl && <a href={activeMapEvent.sourceUrl} target="_blank" rel="noreferrer">Проверить афишу ↗</a>}</div>}
+            <p className="map-disclaimer">Карта показывает центр города. Точные координаты площадок появятся после проверки адресов событий.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="match-section" id="match">
+        <div className="section-heading">
+          <div><div className="eyebrow">ОБЩИЕ ИНТЕРЕСЫ — ХОРОШЕЕ НАЧАЛО</div><h2>BIS Match<span>.</span></h2><p>Выбери интересы — покажем демо-профили с пересечениями.</p></div>
+        </div>
+        <div className="match-interests"><strong>Мне интересно:</strong>{interestOptions.map(tag=><button key={tag} className={myInterests.includes(tag)?"interest-chip active":"interest-chip"} onClick={()=>setMyInterests(v=>v.includes(tag)?v.filter(x=>x!==tag):[...v,tag])}>{myInterests.includes(tag)?"✓ ":"+"}{tag}</button>)}</div>
+        <div className="match-grid">{matchProfiles.map(person=>{
+          const common=person.interests.filter(tag=>myInterests.includes(tag));
+          return <article className="match-card" key={person.id}>
+            <div className="match-person"><span className="match-avatar">{person.initial}</span><div><strong>{person.name}</strong><small>{person.age} · демо-профиль</small></div><span className="match-score">{common.length} совпад.</span></div>
+            <p>{person.about}</p>
+            <div className="match-tags">{person.interests.map(tag=><span className={common.includes(tag)?"common":""} key={tag}>{tag}</span>)}</div>
+            <div className="match-common">{common.length ? "Общие интересы: " + common.join(", ") : "Пока нет общих интересов — попробуй другие фильтры"}</div>
+            <button className="join-btn" onClick={()=>setNotice("В демо можно посмотреть совпадения. Личные сообщения подключим после авторизации и настроек приватности.")} disabled={!common.length}>Посмотреть совпадение <ArrowRight size={15}/></button>
+          </article>;
+        })}</div>
+        <p className="match-privacy"><ShieldCheck size={15}/> Подбор работает только по выбранным интересам. Это демонстрационные профили; контакты и точная геолокация не показываются.</p>
       </section>
 
       <section className="groups-section" id="groups">
