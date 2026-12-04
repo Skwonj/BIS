@@ -28,9 +28,9 @@ const parseFeed = (xml, source) => {
     const linkTag = block.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\/?\s*>/i);
     const link = linkTag?.[1] || getTag(block, ["link", "guid", "id"]);
     const description = getTag(block, ["description", "summary", "content", "content:encoded"]);
-    const date = parseDate(getTag(block, ["pubDate", "published", "updated", "date"]));
+    const date = parseDate(getTag(block, ["eventStart", "startDate", "dtstart", "eventdate"]));
     const cityMatch = (title+" "+description).match(/(?:г\.?\s*)(Москва|Санкт-Петербург|Казань|Екатеринбург|Новосибирск|Нижний Новгород|Самара|Краснодар|Воронеж|Пермь|Уфа|Челябинск|Омск|Ростов-на-Дону|Волгоград|Красноярск|Тюмень|Иркутск|Владивосток)/i);
-    if (!title || !link || !date) return null;
+    if (!title || !link) return null;
     return {
       id: stableId(link || source.url + index),
       title, description: description.slice(0, 900),
@@ -38,7 +38,7 @@ const parseFeed = (xml, source) => {
       startsAt: date,
       venue: "",
       category: "other",
-      status: "needs_review",
+      status: date ? "needs_review" : "needs_review",
       sourceName: source.name,
       sourceUrl: source.url,
       sourceItemUrl: link.startsWith("http") ? link : new URL(link, source.url).href,
@@ -77,8 +77,8 @@ const today = new Date();
 const active = [];
 const finished = [...archive];
 for (const event of [...current, ...discovered]) {
-  const end = event.endsAt ? new Date(event.endsAt) : new Date(event.startsAt);
-  if (event.status === "published" && !Number.isNaN(end.getTime()) && end < today) {
+  const end = event.endsAt ? new Date(event.endsAt) : event.startsAt ? new Date(event.startsAt) : null;
+  if (event.status === "published" && end && !Number.isNaN(end.getTime()) && end < today) {
     finished.push({ ...event, status: "completed", archivedAt: today.toISOString() });
   } else {
     active.push(event);
