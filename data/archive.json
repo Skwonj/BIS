@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": 206,
+    "title": "Иванушки International",
+    "category": "Музыка",
+    "date": "СБ, 5 ДЕК",
+    "time": "19:00",
+    "place": "Ледовый дворец",
+    "city": "Санкт-Петербург",
+    "attendees": 0,
+    "capacity": 0,
+    "price": "от 4 000 ₽",
+    "image": "🎶",
+    "accent": "pink",
+    "description": "Концерт Иванушек International. Сверяй актуальные условия и наличие билетов на странице Яндекс Афиши.",
+    "tags": [
+      "Поп",
+      "Концерт"
+    ],
+    "startsAt": "2026-12-05T19:00:00+03:00",
+    "status": "completed",
+    "sourceName": "Яндекс Афиша",
+    "sourceUrl": "https://afisha.yandex.ru/saint-petersburg/concert/dec",
+    "sourceItemUrl": "https://afisha.yandex.ru/saint-petersburg/concert/dec",
+    "verifiedAt": "2026-12-04T00:00:00Z",
+    "archivedAt": "2026-12-06T12:02:20.914Z"
+  }
+]
