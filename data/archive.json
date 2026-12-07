@@ -24,5 +24,31 @@
     "sourceItemUrl": "https://afisha.yandex.ru/saint-petersburg/concert/dec",
     "verifiedAt": "2026-12-04T00:00:00Z",
     "archivedAt": "2026-12-06T12:02:20.914Z"
+  },
+  {
+    "id": 210,
+    "title": "Шура",
+    "category": "Музыка",
+    "date": "ВС, 6 ДЕК",
+    "time": "20:00",
+    "place": "Максимилианс",
+    "city": "Казань",
+    "attendees": 0,
+    "capacity": 0,
+    "price": "от 3 500 ₽",
+    "image": "🎶",
+    "accent": "pink",
+    "description": "Концерт Шуры. Сверяй актуальные условия и наличие билетов на странице Яндекс Афиши.",
+    "tags": [
+      "Поп",
+      "Концерт"
+    ],
+    "startsAt": "2026-12-06T20:00:00+03:00",
+    "status": "completed",
+    "sourceName": "Яндекс Афиша",
+    "sourceUrl": "https://afisha.yandex.ru/kazan/concert/dec",
+    "sourceItemUrl": "https://afisha.yandex.ru/kazan/concert/dec",
+    "verifiedAt": "2026-12-04T00:00:00Z",
+    "archivedAt": "2026-12-07T13:39:27.326Z"
   }
 ]
