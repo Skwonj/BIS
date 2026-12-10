@@ -50,5 +50,31 @@
     "sourceItemUrl": "https://afisha.yandex.ru/kazan/concert/dec",
     "verifiedAt": "2026-12-04T00:00:00Z",
     "archivedAt": "2026-12-07T13:39:27.326Z"
+  },
+  {
+    "id": 215,
+    "title": "Onyx",
+    "category": "Музыка",
+    "date": "ЧТ, 10 ДЕК",
+    "time": "20:00",
+    "place": "Свобода",
+    "city": "Екатеринбург",
+    "attendees": 0,
+    "capacity": 0,
+    "price": "от 2 500 ₽",
+    "image": "🔊",
+    "accent": "violet",
+    "description": "Концерт Onyx. Сверяй актуальные условия и наличие билетов на странице Яндекс Афиши.",
+    "tags": [
+      "Хип-хоп",
+      "Концерт"
+    ],
+    "startsAt": "2026-12-10T20:00:00+05:00",
+    "status": "completed",
+    "sourceName": "Яндекс Афиша",
+    "sourceUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
+    "sourceItemUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
+    "verifiedAt": "2026-12-04T00:00:00Z",
+    "archivedAt": "2026-12-10T18:24:30.866Z"
   }
 ]

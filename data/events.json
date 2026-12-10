@@ -300,31 +300,6 @@
     "verifiedAt": "2026-12-04T00:00:00Z"
   },
   {
-    "id": 215,
-    "title": "Onyx",
-    "category": "Музыка",
-    "date": "ЧТ, 10 ДЕК",
-    "time": "20:00",
-    "place": "Свобода",
-    "city": "Екатеринбург",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 2 500 ₽",
-    "image": "🔊",
-    "accent": "violet",
-    "description": "Концерт Onyx. Сверяй актуальные условия и наличие билетов на странице Яндекс Афиши.",
-    "tags": [
-      "Хип-хоп",
-      "Концерт"
-    ],
-    "startsAt": "2026-12-10T20:00:00+05:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
     "id": 216,
     "title": "Lizer",
     "category": "Музыка",
