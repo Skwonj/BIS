@@ -1,30 +1,5 @@
 [
   {
-    "id": 203,
-    "title": "Вселенная Ханса Циммера",
-    "category": "Музыка",
-    "date": "ВС, 13 ДЕК",
-    "time": "Время уточняется",
-    "place": "ЦСКА Арена",
-    "city": "Москва",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 3 000 ₽",
-    "image": "🎼",
-    "accent": "blue",
-    "description": "Концертная программа с музыкой Ханса Циммера. Сверяй дату и наличие билетов на странице Яндекс Афиши.",
-    "tags": [
-      "Саундтреки",
-      "Оркестр"
-    ],
-    "startsAt": "2026-12-13T00:00:00+03:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/moscow/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/moscow/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
     "id": 204,
     "title": "Radio Tapok",
     "category": "Музыка",
@@ -147,31 +122,6 @@
     "sourceName": "Яндекс Афиша",
     "sourceUrl": "https://afisha.yandex.ru/kazan/concert/dec",
     "sourceItemUrl": "https://afisha.yandex.ru/kazan/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
-    "id": 213,
-    "title": "Macan",
-    "category": "Музыка",
-    "date": "ВС, 13 ДЕК",
-    "time": "20:00",
-    "place": "Екатеринбург-Экспо / МТС Live Холл",
-    "city": "Екатеринбург",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 3 000 ₽",
-    "image": "🔊",
-    "accent": "pink",
-    "description": "Концерт Macan. В афише указаны площадки Екатеринбург-Экспо и МТС Live Холл; уточни точную площадку на странице события.",
-    "tags": [
-      "Хип-хоп",
-      "Концерт"
-    ],
-    "startsAt": "2026-12-13T20:00:00+05:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
     "verifiedAt": "2026-12-04T00:00:00Z"
   },
   {
