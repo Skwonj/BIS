@@ -50,31 +50,6 @@
     "verifiedAt": "2026-12-04T00:00:00Z"
   },
   {
-    "id": 209,
-    "title": "Денис Майданов",
-    "category": "Музыка",
-    "date": "ПН, 14 ДЕК",
-    "time": "19:00",
-    "place": "КРК «Пирамида»",
-    "city": "Казань",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 3 000 ₽",
-    "image": "🎤",
-    "accent": "violet",
-    "description": "Концерт Дениса Майданова. Сверяй актуальные условия и наличие билетов на странице Яндекс Афиши.",
-    "tags": [
-      "Поп",
-      "Концерт"
-    ],
-    "startsAt": "2026-12-14T19:00:00+03:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/kazan/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/kazan/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
     "id": 211,
     "title": "МакSим",
     "category": "Музыка",
