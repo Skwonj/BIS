@@ -25,31 +25,6 @@
     "verifiedAt": "2026-12-04T00:00:00Z"
   },
   {
-    "id": 207,
-    "title": "Алиса",
-    "category": "Музыка",
-    "date": "ПТ, 18 ДЕК",
-    "time": "Время уточняется",
-    "place": "Юбилейный",
-    "city": "Санкт-Петербург",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 3 800 ₽",
-    "image": "🎸",
-    "accent": "orange",
-    "description": "Концерт группы «Алиса». Сверяй дату и наличие билетов на странице Яндекс Афиши.",
-    "tags": [
-      "Рок",
-      "Концерт"
-    ],
-    "startsAt": "2026-12-18T00:00:00+03:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/saint-petersburg/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/saint-petersburg/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
     "id": 211,
     "title": "МакSим",
     "category": "Музыка",
