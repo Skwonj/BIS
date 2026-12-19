@@ -73,55 +73,5 @@
     "sourceUrl": "https://afisha.yandex.ru/kazan/concert/dec",
     "sourceItemUrl": "https://afisha.yandex.ru/kazan/concert/dec",
     "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
-    "id": 214,
-    "title": "Хор Турецкого",
-    "category": "Музыка",
-    "date": "СБ, 19 ДЕК",
-    "time": "Время уточняется",
-    "place": "Космос",
-    "city": "Екатеринбург",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 2 200 ₽",
-    "image": "🎼",
-    "accent": "blue",
-    "description": "Выступление хора Турецкого. В афише также указана дата 20 декабря; уточни сеанс на странице источника.",
-    "tags": [
-      "Вокал",
-      "Концерт"
-    ],
-    "startsAt": "2026-12-19T00:00:00+05:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
-  },
-  {
-    "id": 216,
-    "title": "Lizer",
-    "category": "Музыка",
-    "date": "ПТ, 18 ДЕК",
-    "time": "19:00",
-    "place": "Свобода",
-    "city": "Екатеринбург",
-    "attendees": 0,
-    "capacity": 0,
-    "price": "от 1 950 ₽",
-    "image": "🎤",
-    "accent": "orange",
-    "description": "Концерт Lizer. Сверяй актуальные условия и наличие билетов на странице Яндекс Афиши.",
-    "tags": [
-      "Хип-хоп",
-      "Концерт"
-    ],
-    "startsAt": "2026-12-18T19:00:00+05:00",
-    "status": "published",
-    "sourceName": "Яндекс Афиша",
-    "sourceUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "sourceItemUrl": "https://afisha.yandex.ru/yekaterinburg/concert/dec",
-    "verifiedAt": "2026-12-04T00:00:00Z"
   }
 ]
